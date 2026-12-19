@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d4001a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Konzerte Wien">
+<title>Konzertticker Wien</title>
+<meta name="description" content="Ein Konzertticker für Wien, der angekündigte Konzerte ausgewählter deutschsprachiger Pop-, Indie- und Austropop-Acts auf einer Zeitleiste und als Ticketliste zeigt. Man filtert nach Vorlaufzeit und Größe des Lokals und sieht, wie viele Tage es bis zu jedem Konzert sind. Ein eigener Bereich schlägt kleinere Acts mit ähnlichem Sound und Wien-Termin vor, mit Anhören-Knopf, der den Act auf Spotify öffnet, filterbar nach Stilrichtung und nach Lokalen in den Gürtelbögen, der Arena und ähnlichen Clubs. Rot-weiß wie ein Konzertplakat, mit Ticketabrissen auf einer Jahresleiste.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap head">
+    <div>
+      <h1>Konzertticker Wien</h1>
+      <p>Wien-Termine für Paula Carolina, Grossstadtgeflüster, Die Ärzte, Bilderbuch, Beatsteaks, Cordoba78, Voodoo Jürgens, Der Nino aus Wien und Uche Yara. Stand: <span id="stand"></span>.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+<section class="band strip" style="padding-top:12px">
+  <div class="wrap">
+    <div class="fig" id="tl" role="img" aria-label="Zeitleiste der Wien-Termine von Dezember 2026 bis Dezember 2027"></div>
+    <div class="legend"><span><i style="background:rgba(255,255,255,.18)"></i>weniger als 4 Wochen Vorlauf</span><span><i style="background:#fff"></i>Termin fix</span><span><i style="background:var(--acc)"></i>Termin noch unbestätigt</span></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="bar">
+      <h2>Angekündigte Wien-Termine</h2>
+      <div class="chips">
+        <button class="chip" id="f-lead" aria-pressed="true">Mind. 4 Wochen Vorlauf</button>
+        <button class="chip" id="f-small" aria-pressed="false">Nur kleine &amp; mittlere Lokale</button>
+        <button class="chip" id="f-zone" aria-pressed="false">Gürtelbögen, Arena &amp; Clubs</button>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section class="band disc">
+  <div class="wrap">
+    <h2>Entdeckungen: kleinere Acts mit ähnlichem Sound</h2>
+    <p class="lead">Weniger bekannte Bands und Künstlerinnen aus denselben Ecken, mit Wien-Termin. Die Filter oben gelten auch hier.</p>
+    <div class="chips" id="gchips" style="margin-bottom:18px"></div>
+    <div class="list" id="dlist"></div>
+  </div>
+</section>
+
+<section class="band none">
+  <div class="wrap">
+    <h2>Noch kein Wien-Termin angekündigt</h2>
+    <div class="grid" id="nogig"></div>
+    <p class="src">Abgefragt über die Künstler-Websites, oeticket, Songkick, Bandsintown, regioactive, volume.at und die Programme der Gürtel-Lokale (B72, Chelsea, Rhiz) sowie von Arena Wien, WUK, Flex, Szene Wien, Simm City, Porgy &amp; Bess, Stadtsaal, Theater im Park, Orpheum, Konzerthaus und Globe Wien. Termine und Kartenlage ändern sich laufend: vor dem Kauf immer beim offiziellen Verkauf prüfen.</p>
+  </div>
+</section>
+
+<script src="js/daten.js"></script>
+<script src="js/app.js"></script>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "Konzertticker Wien",
+  "short_name": "Konzerte Wien",
+  "description": "Wien-Termine der Lieblingsacts und kleinere Acts mit ähnlichem Sound, mit Spotify-Anhören-Knopf.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "de",
+  "background_color": "#d4001a",
+  "theme_color": "#d4001a",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
