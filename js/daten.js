@@ -9,7 +9,7 @@
 // N      Lieblingsacts ohne Wien-Termin: a Act, n Notiz
 // E      Entdeckungen: wie G, dazu l „Für Fans von …“, c Stilgruppe (pop|rock|wien)
 
-const STAND="9. Dezember 2026";
+const STAND="19. Dezember 2026";
 
 const G=[
  {a:"Voodoo Jürgens",t:"„40 Jahre Gruft“ mit Hader, Strauss & Molden, Loos, Mabo",d:"2027-01-13",h:"19:30",v:"Globe Wien, Marx Halle",z:"other",s:"m",st:"hot",p:"ab € 24,90",u:"https://www.oeticket.com/artist/voodoo-juergens/"},
@@ -17,10 +17,11 @@ const G=[
  {a:"Die Ärzte",t:"„Eine Gänsehaut nach dem andern!“ Tour 2027",d:"2027-05-12",h:"19:30",v:"Wiener Stadthalle, Halle D",z:"other",s:"g",st:"out",p:"personalisierte Tickets",u:"https://orf.at/stories/3426733/",g:"aerzte"},
  {a:"Die Ärzte",t:"„Eine Gänsehaut nach dem andern!“ Tour 2027",d:"2027-05-13",h:"19:00",v:"Wiener Stadthalle, Halle D",z:"other",s:"g",st:"out",p:"personalisierte Tickets",u:"https://orf.at/stories/3426733/",g:"aerzte"},
  {a:"Der Nino aus Wien",t:"„Ein Sommerabend mit Nino aus Wien & Gästen“",d:"2027-07-28",h:"19:30",v:"Theater im Park am Belvedere",z:"other",s:"m",st:"ok",p:"",u:"https://www.eventpicker.at/event/show/der-nino-aus-wien-ein-sommerabend-mit-nino-aus-wien-gaesten-28-07-2027-wien/473441"},
- {a:"Voodoo Jürgens",t:"Wien-Termin bei oeticket gelistet, Lokal noch nicht bestätigt",d:"2027-09-08",h:"19:30",v:"Wien, Ort offen",z:"other",s:"?",st:"q",p:"",u:"https://oeticket.com/artist/voodoo-juergens/voodoo-juergens-2520791"},
+ {a:"Voodoo Jürgens",t:"„Gschnas“, neues Album. Nicht in Wien, sondern in Baden (ca. 1 Std. mit der Badner Bahn)",d:"2027-09-08",h:"19:30",v:"Sommerarena Baden",z:"other",s:"m",st:"ok",p:"Eventim",u:"https://www.stadt-kultur.at/show-item/voodoo-jurgens-2027/"},
  {a:"Bilderbuch",t:"Open Air, neues Album",d:"2027-09-14",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"Ö-Ticket",u:"https://www.news.at/news/bilderbuch-mit-vier-open-air-terminen-im-sommer",g:"bb"},
  {a:"Bilderbuch",t:"Open Air, neues Album",d:"2027-09-15",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"Ö-Ticket",u:"https://www.news.at/news/bilderbuch-mit-vier-open-air-terminen-im-sommer",g:"bb"},
- {a:"Bilderbuch",t:"Open Air, neues Album",d:"2027-09-16",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"Ö-Ticket",u:"https://www.news.at/news/bilderbuch-mit-vier-open-air-terminen-im-sommer",g:"bb"}
+ {a:"Bilderbuch",t:"Open Air, neues Album",d:"2027-09-16",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"Ö-Ticket",u:"https://www.news.at/news/bilderbuch-mit-vier-open-air-terminen-im-sommer",g:"bb"},
+ {a:"Bilderbuch",t:"Zusatzshow Open Air",d:"2027-09-22",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"Vorverkauf seit 26.11.",u:"https://www.1000thingsmagazine.com/de/a/2227269/konzerte-arena-wien/",g:"bb2"}
 ];
 const N=[
  {a:"Paula Carolina",n:"Zuletzt am 29.4.2026 in der Arena Wien. 2027 bisher nur Festivals, in Österreich das Szene Openair in Lustenau (5.–7.8.2027)."},
@@ -30,7 +31,7 @@ const N=[
  {a:"Uche Yara",n:"Zuletzt in der Arena Wien (Kleine Halle) am 5.11.2026. 2027 bisher nur Elevate Festival Graz (4.3.2027)."}
 ];
 const E=[
- {a:"PIPPA & Friends",t:"Album-Release mit Gästen RAHEL, Resi Reiner, Magdalena Wawra",l:"Der Nino aus Wien",c:"wien",d:"2027-02-11",h:"20:30",v:"Porgy & Bess",z:"club",s:"k",st:"chk",p:"",u:"https://de.ra.co/events/2596720"},
+ {a:"PIPPA & Friends",t:"Album-Release mit Gästen RAHEL, Resi Reiner, Magdalena Wawra; Support Sanna Frankie",l:"Der Nino aus Wien",c:"wien",d:"2027-02-11",h:"20:30",v:"Porgy & Bess",z:"club",s:"k",st:"chk",p:"",u:"https://de.ra.co/events/2596720"},
  {a:"PaulWetz",t:"Tour 2027, tanzbarer deutscher Pop",l:"Grossstadtgeflüster",c:"pop",d:"2027-02-23",h:"20:00",v:"Flex",z:"club",s:"k",st:"ok",p:"ab € 41,90",u:"https://www.mvp.de/oesterreich/veranstaltungen/paulwetz-tour-2027-flex-wien/"},
  {a:"Das Lumpenpack",t:"Liedermacher-Pop mit viel Humor",l:"Die Ärzte",c:"rock",d:"2027-02-23",h:"",v:"Arena Wien",z:"arena",s:"m",st:"chk",p:"",u:"https://festivaly.eu/de/orte/arena-wien"},
  {a:"vorstadtkollektiv & Martin Spengler",t:"„Echtes und Foisches aus der Vorstadt“, neues Wienerlied",l:"Voodoo Jürgens",c:"wien",d:"2027-02-23",h:"19:30",v:"Konzerthaus, Mozart-Saal",z:"other",s:"k",st:"chk",p:"",u:"https://www.wien.info/en/now-on/events/vorstadtkollektiv-martin-spengler-die-foischn-wienerinnen-1129260"},
@@ -44,8 +45,15 @@ const E=[
  {a:"Ansa Sauermann",t:"Austro-Pop, Gitarren und Dialekt",l:"Voodoo Jürgens",c:"wien",d:"2027-04-21",h:"",v:"Arena Wien",z:"arena",s:"m",st:"ok",p:"ab € 32,00",u:"https://www.songkick.com/concerts/43303947-ansa-sauermann-at-arena-wien"},
  {a:"Lune",t:"„Überlebt Tour 2027“",l:"Paula Carolina",c:"pop",d:"2027-04-22",h:"20:00",v:"Simm City",z:"club",s:"m",st:"chk",p:"",u:"https://www.regioactive.de/konzert/lune-ueberlebt-tour-2027-wien-simm-city-2027-04-22-tickets-2QwSDSYW7b"},
  {a:"Lusterboden & Wiener Blond",t:"„Mit dem letzten Kaiser Vespa fahren“",l:"Der Nino aus Wien",c:"wien",d:"2027-05-31",h:"19:30",v:"Konzerthaus, Mozart-Saal",z:"other",s:"k",st:"chk",p:"",u:"https://www.wien.info/en/now-on/events/lusterboden-wiener-blond-1130876"},
- {a:"KAUTA",t:"„KAUTour 2027“, erstmals in Österreich (eine Quelle nennt den 17.1.)",l:"Paula Carolina",c:"pop",d:"2027-06-01",h:"20:00",v:"B72",z:"guertel",s:"k",st:"chk",p:"",u:"https://www.regioactive.de/konzert/kauta-die-kautour-wien-b-72-2027-06-01-tickets-zBMdx5tFJw"},
+ {a:"KAUTA",t:"„KAUTour 2027“, erstmals in Österreich; vom 17.1. auf 1.6. verschoben, Tickets bleiben gültig",l:"Paula Carolina",c:"pop",d:"2027-06-01",h:"20:00",v:"B72",z:"guertel",s:"k",st:"ok",p:"",u:"https://allartists.agency/news/kauta-verlegt-ihre-kommende-tour-in-den-fruehsommer-2027/"},
  {a:"My Ugly Clementine",t:"Open Air, Wiener Gitarren-Indie",l:"Bilderbuch",c:"wien",d:"2027-06-04",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"€ 53",u:"https://www.1000thingsmagazine.com/de/a/2227269/konzerte-arena-wien/"},
  {a:"SALÒ",t:"Open Air; am selben Abend ist auch Anda Morts in der Arena gelistet",l:"Cordoba78",c:"wien",d:"2027-09-11",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"ab € 44,90",u:"https://www.songkick.com/concerts/43300142-salo-at-arena-wien"},
  {a:"Lara Hulo",t:"„Meine Liebe ist heilig“ Tour 27",l:"Paula Carolina",c:"pop",d:"2027-10-29",h:"20:00",v:"Flex",z:"club",s:"k",st:"chk",p:"",u:"https://www.regioactive.de/konzert/lara-hulo-meine-liebe-ist-heilig-tour-27-wien-flex-2027-10-29-T1qrYRbCzm"}
 ];
+ 
+E.push(
+ {a:"Killerpilze",t:"„25 Jahre Killerpilze Live“, Pop-Punk aus Bayern",l:"Die Ärzte",c:"rock",d:"2027-01-30",h:"20:00",v:"Szene Wien",z:"club",s:"k",st:"chk",p:"",u:"https://www.regioactive.de/konzert/killerpilze-25-jahre-live-wien-szene-2027-01-30-Zx0Q5b7zlr"},
+ {a:"Haus F",t:"„Spinner Tour 27“, erste Headline-Tour der Berliner Pop-Rock-Band",l:"Grossstadtgeflüster",c:"pop",d:"2027-03-13",h:"19:45",v:"B72",z:"guertel",s:"k",st:"ok",p:"€ 33,50",u:"https://www.regioactive.de/konzert/haus-f-spinner-tour-27-wien-b-72-2027-03-13-M09fWf5ZJ6"},
+ {a:"Die Liga der gewöhnlichen Gentlemen",t:"Ex-Superpunk, Mod-Soul & Punk mit Witz; neues Album „Memoiren einer menschlichen Kanonenkugel“",l:"Die Ärzte",c:"rock",d:"2027-05-21",h:"20:00",v:"B72",z:"guertel",s:"k",st:"ok",p:"ab € 29",u:"https://www.mvp.de/oesterreich/veranstaltungen/die-liga-der-gewoehnlichen-gentlemen-b72-wien/"},
+ {a:"Bruchbude",t:"„Bis keiner mehr kann“ Tour 2027, deutscher Indie-Punk",l:"Beatsteaks",c:"rock",d:"2027-10-28",h:"20:00",v:"B72",z:"guertel",s:"k",st:"chk",p:"",u:"https://oazis.app/en/event/bruchbude-bis-keiner-mehr-kann-tour-2027-wien"}
+);
