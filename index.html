@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Konzerte Wien">
 <title>Konzertticker Wien</title>
-<meta name="description" content="Ein Konzertticker für Wien, der angekündigte Konzerte ausgewählter deutschsprachiger Pop-, Indie- und Austropop-Acts auf einer Zeitleiste und als Ticketliste zeigt. Man filtert nach Vorlaufzeit und Größe des Lokals und sieht, wie viele Tage es bis zu jedem Konzert sind. Ein eigener Bereich schlägt kleinere Acts mit ähnlichem Sound und Wien-Termin vor, mit Anhören-Knopf, der den Act auf Spotify öffnet, filterbar nach Stilrichtung und nach Lokalen in den Gürtelbögen, der Arena und ähnlichen Clubs. Rot-weiß wie ein Konzertplakat, mit Ticketabrissen auf einer Jahresleiste.">
+<meta name="description" content="Konzertticker für Wien: angekündigte Indie-, Pop-, Punk- und Austro-Indie-Konzerte in den Gürtelbögen, der Arena und Wiener Clubs, mit Suche, Filtern nach Stil, Ort, Größe und Monat, Tage-Countdown und Spotify-Anhören-Knopf.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,46 +21,52 @@
   <div class="wrap head">
     <div>
       <h1>Konzertticker Wien</h1>
-      <p>Wien-Termine für Paula Carolina, Grossstadtgeflüster, Die Ärzte, Bilderbuch, Beatsteaks, Cordoba78, Voodoo Jürgens, Der Nino aus Wien und Uche Yara. Stand: <span id="stand"></span>.</p>
+      <p>Indie, Pop, Punk und Austro-Indie, vor allem in den Gürtelbögen, der Arena und den Wiener Clubs. Stand: <span id="stand"></span>.</p>
     </div>
     <div class="figs" id="figs"></div>
   </div>
 </header>
 <section class="band strip" style="padding-top:12px">
   <div class="wrap">
-    <div class="fig" id="tl" role="img" aria-label="Zeitleiste der Wien-Termine von Dezember 2026 bis Dezember 2027"></div>
-    <div class="legend"><span><i style="background:rgba(255,255,255,.18)"></i>weniger als 4 Wochen Vorlauf</span><span><i style="background:#fff"></i>Termin fix</span><span><i style="background:var(--acc)"></i>Termin noch unbestätigt</span></div>
+    <div class="fig" id="tl" role="img" aria-label="Zeitleiste der gefilterten Konzerte über die nächsten 13 Monate"></div>
+    <div class="legend" id="legend"></div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <div class="bar">
-      <h2>Angekündigte Wien-Termine</h2>
-      <div class="chips">
-        <button class="chip" id="f-lead" aria-pressed="true">Mind. 4 Wochen Vorlauf</button>
-        <button class="chip" id="f-small" aria-pressed="false">Nur kleine &amp; mittlere Lokale</button>
-        <button class="chip" id="f-zone" aria-pressed="false">Gürtelbögen, Arena &amp; Clubs</button>
-      </div>
+    <h2>Konzerte in Wien</h2>
+    <div class="find">
+      <label class="srch"><span class="vh">Suchen</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <input type="search" id="q" placeholder="Band, Lokal oder Stichwort" autocomplete="off" enterkeyhint="search">
+      </label>
+      <details class="filt" id="filt">
+        <summary><span>Filter</span><b id="fcount"></b></summary>
+        <div class="fbody">
+          <div class="fgrp"><h3>Stil</h3><div class="chips" data-k="c"></div></div>
+          <div class="fgrp"><h3>Ort</h3><div class="chips" data-k="z"></div></div>
+          <div class="fgrp"><h3>Größe</h3><div class="chips" data-k="s"></div></div>
+          <div class="fgrp"><h3>Monat</h3><select id="mon" class="sel"></select></div>
+          <div class="fgrp"><h3>Optionen</h3><div class="chips">
+            <button class="chip" id="f-lead" aria-pressed="true">Mind. 4 Wochen Vorlauf</button>
+            <button class="chip" id="f-tix" aria-pressed="false">Nur mit Tickets erhältlich</button>
+          </div></div>
+        </div>
+      </details>
     </div>
+    <div class="res"><span id="rcount" aria-live="polite"></span><button class="reset" id="reset" hidden>Alles zurücksetzen</button></div>
     <div class="list" id="list"></div>
-  </div>
-</section>
-
-<section class="band disc">
-  <div class="wrap">
-    <h2>Entdeckungen: kleinere Acts mit ähnlichem Sound</h2>
-    <p class="lead">Weniger bekannte Bands und Künstlerinnen aus denselben Ecken, mit Wien-Termin. Die Filter oben gelten auch hier.</p>
-    <div class="chips" id="gchips" style="margin-bottom:18px"></div>
-    <div class="list" id="dlist"></div>
   </div>
 </section>
 
 <section class="band none">
   <div class="wrap">
-    <h2>Noch kein Wien-Termin angekündigt</h2>
-    <div class="grid" id="nogig"></div>
-    <p class="src">Abgefragt über die Künstler-Websites, oeticket, Songkick, Bandsintown, regioactive, volume.at und die Programme der Gürtel-Lokale (B72, Chelsea, Rhiz) sowie von Arena Wien, WUK, Flex, Szene Wien, Simm City, Porgy &amp; Bess, Stadtsaal, Theater im Park, Orpheum, Konzerthaus und Globe Wien. Termine und Kartenlage ändern sich laufend: vor dem Kauf immer beim offiziellen Verkauf prüfen.</p>
+    <details class="later">
+      <summary><h2>Noch ohne Wien-Termin</h2></summary>
+      <div class="grid" id="nogig"></div>
+    </details>
+    <p class="src">Abgefragt über Künstler-Websites, oeticket, Songkick, Bandsintown, regioactive, volume.at und die Programme der Gürtel-Lokale (B72, Chelsea, Rhiz, Loop, Café Carina) sowie von Arena Wien, WUK, Flex, Szene Wien, Simm City, Porgy &amp; Bess, Stadtsaal, Theater im Park, Orpheum, Konzerthaus und Globe Wien. Termine und Kartenlage ändern sich laufend: vor dem Kauf immer beim offiziellen Verkauf prüfen.</p>
   </div>
 </section>
 

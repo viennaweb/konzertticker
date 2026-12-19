@@ -3,25 +3,26 @@
 // Danach in sw.js die VERSION hochzählen (nicht zwingend: daten.js wird immer zuerst aus dem Netz geholt).
 //
 // STAND  Datum der letzten Prüfung (Text für die Kopfzeile)
-// G      Termine der Lieblingsacts: a Act, t Titel, d Datum JJJJ-MM-TT, h Uhrzeit, v Lokal,
+// G      Termine (bekannte Acts): a Act, c Stilgruppe (pop|rock|wien), t Titel, d Datum JJJJ-MM-TT, h Uhrzeit, v Lokal,
 //        z Zone (guertel|arena|club|other), s Größe (k|m|g|?), st Status (ok|chk|hot|out|q),
 //        p Preis, u Quelle, g Gruppen-Kennung für mehrere Abende (optional)
-// N      Lieblingsacts ohne Wien-Termin: a Act, n Notiz
-// E      Entdeckungen: wie G, dazu l „Für Fans von …“, c Stilgruppe (pop|rock|wien)
+// N      Acts ohne Wien-Termin (erscheinen nur bei passender Suche): a Act, n Notiz
+// E      Weitere Acts: wie G, dazu l „Für Fans von …“ (optional)
+// G und E werden in der App zu einer gemeinsamen Liste zusammengeführt.
 
 const STAND="19. Dezember 2026";
 
 const G=[
- {a:"Voodoo Jürgens",t:"„40 Jahre Gruft“ mit Hader, Strauss & Molden, Loos, Mabo",d:"2027-01-13",h:"19:30",v:"Globe Wien, Marx Halle",z:"other",s:"m",st:"hot",p:"ab € 24,90",u:"https://www.oeticket.com/artist/voodoo-juergens/"},
- {a:"Der Nino aus Wien & Milan Begovic",t:"„Lieder im Spiegel(bild)“",d:"2027-04-09",h:"19:30",v:"Stadtsaal, Mariahilfer Straße 81",z:"other",s:"k",st:"ok",p:"ab € 35,10",u:"https://www.derninoauswien.at/termine/"},
- {a:"Die Ärzte",t:"„Eine Gänsehaut nach dem andern!“ Tour 2027",d:"2027-05-12",h:"19:30",v:"Wiener Stadthalle, Halle D",z:"other",s:"g",st:"out",p:"personalisierte Tickets",u:"https://orf.at/stories/3426733/",g:"aerzte"},
- {a:"Die Ärzte",t:"„Eine Gänsehaut nach dem andern!“ Tour 2027",d:"2027-05-13",h:"19:00",v:"Wiener Stadthalle, Halle D",z:"other",s:"g",st:"out",p:"personalisierte Tickets",u:"https://orf.at/stories/3426733/",g:"aerzte"},
- {a:"Der Nino aus Wien",t:"„Ein Sommerabend mit Nino aus Wien & Gästen“",d:"2027-07-28",h:"19:30",v:"Theater im Park am Belvedere",z:"other",s:"m",st:"ok",p:"",u:"https://www.eventpicker.at/event/show/der-nino-aus-wien-ein-sommerabend-mit-nino-aus-wien-gaesten-28-07-2027-wien/473441"},
- {a:"Voodoo Jürgens",t:"„Gschnas“, neues Album. Nicht in Wien, sondern in Baden (ca. 1 Std. mit der Badner Bahn)",d:"2027-09-08",h:"19:30",v:"Sommerarena Baden",z:"other",s:"m",st:"ok",p:"Eventim",u:"https://www.stadt-kultur.at/show-item/voodoo-jurgens-2027/"},
- {a:"Bilderbuch",t:"Open Air, neues Album",d:"2027-09-14",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"Ö-Ticket",u:"https://www.news.at/news/bilderbuch-mit-vier-open-air-terminen-im-sommer",g:"bb"},
- {a:"Bilderbuch",t:"Open Air, neues Album",d:"2027-09-15",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"Ö-Ticket",u:"https://www.news.at/news/bilderbuch-mit-vier-open-air-terminen-im-sommer",g:"bb"},
- {a:"Bilderbuch",t:"Open Air, neues Album",d:"2027-09-16",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"Ö-Ticket",u:"https://www.news.at/news/bilderbuch-mit-vier-open-air-terminen-im-sommer",g:"bb"},
- {a:"Bilderbuch",t:"Zusatzshow Open Air",d:"2027-09-22",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"Vorverkauf seit 26.11.",u:"https://www.1000thingsmagazine.com/de/a/2227269/konzerte-arena-wien/",g:"bb2"}
+ {a:"Voodoo Jürgens",c:"wien",t:"„40 Jahre Gruft“ mit Hader, Strauss & Molden, Loos, Mabo",d:"2027-01-13",h:"19:30",v:"Globe Wien, Marx Halle",z:"other",s:"m",st:"hot",p:"ab € 24,90",u:"https://www.oeticket.com/artist/voodoo-juergens/"},
+ {a:"Der Nino aus Wien & Milan Begovic",c:"wien",t:"„Lieder im Spiegel(bild)“",d:"2027-04-09",h:"19:30",v:"Stadtsaal, Mariahilfer Straße 81",z:"other",s:"k",st:"ok",p:"ab € 35,10",u:"https://www.derninoauswien.at/termine/"},
+ {a:"Die Ärzte",c:"rock",t:"„Eine Gänsehaut nach dem andern!“ Tour 2027",d:"2027-05-12",h:"19:30",v:"Wiener Stadthalle, Halle D",z:"other",s:"g",st:"out",p:"personalisierte Tickets",u:"https://orf.at/stories/3426733/",g:"aerzte"},
+ {a:"Die Ärzte",c:"rock",t:"„Eine Gänsehaut nach dem andern!“ Tour 2027",d:"2027-05-13",h:"19:00",v:"Wiener Stadthalle, Halle D",z:"other",s:"g",st:"out",p:"personalisierte Tickets",u:"https://orf.at/stories/3426733/",g:"aerzte"},
+ {a:"Der Nino aus Wien",c:"wien",t:"„Ein Sommerabend mit Nino aus Wien & Gästen“",d:"2027-07-28",h:"19:30",v:"Theater im Park am Belvedere",z:"other",s:"m",st:"ok",p:"",u:"https://www.eventpicker.at/event/show/der-nino-aus-wien-ein-sommerabend-mit-nino-aus-wien-gaesten-28-07-2027-wien/473441"},
+ {a:"Voodoo Jürgens",c:"wien",t:"„Gschnas“, neues Album. Nicht in Wien, sondern in Baden (ca. 1 Std. mit der Badner Bahn)",d:"2027-09-08",h:"19:30",v:"Sommerarena Baden",z:"other",s:"m",st:"ok",p:"Eventim",u:"https://www.stadt-kultur.at/show-item/voodoo-jurgens-2027/"},
+ {a:"Bilderbuch",c:"wien",t:"Open Air, neues Album",d:"2027-09-14",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"Ö-Ticket",u:"https://www.news.at/news/bilderbuch-mit-vier-open-air-terminen-im-sommer",g:"bb"},
+ {a:"Bilderbuch",c:"wien",t:"Open Air, neues Album",d:"2027-09-15",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"Ö-Ticket",u:"https://www.news.at/news/bilderbuch-mit-vier-open-air-terminen-im-sommer",g:"bb"},
+ {a:"Bilderbuch",c:"wien",t:"Open Air, neues Album",d:"2027-09-16",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"Ö-Ticket",u:"https://www.news.at/news/bilderbuch-mit-vier-open-air-terminen-im-sommer",g:"bb"},
+ {a:"Bilderbuch",c:"wien",t:"Zusatzshow Open Air",d:"2027-09-22",h:"",v:"Arena Wien Open Air",z:"arena",s:"m",st:"ok",p:"Vorverkauf seit 26.11.",u:"https://www.1000thingsmagazine.com/de/a/2227269/konzerte-arena-wien/",g:"bb2"}
 ];
 const N=[
  {a:"Paula Carolina",n:"Zuletzt am 29.4.2026 in der Arena Wien. 2027 bisher nur Festivals, in Österreich das Szene Openair in Lustenau (5.–7.8.2027)."},
