@@ -28,13 +28,10 @@ const days=s=>Math.round((pd(s)-today)/864e5);
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss");
 
 // Alle Termine in einer Liste, nach Datum sortiert
-// Hidden Gem: weniger bekannter Act (aus E) in kleinem Lokal; mit hg:1 bzw. hg:0 in daten.js übersteuerbar
-for(const x of G)x._gem=x.hg===1;
-for(const x of E)x._gem=x.hg!==undefined?x.hg===1:x.s==="k";
 const ALL=[...G,...E].filter(x=>days(x.d)>=0).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.a<b.a?-1:1);
-for(const x of ALL)x._q=norm([x.a,x.t,x.v,x.l,CN[x.c],ZN[x.z],SZ[x.s],x._gem?"hidden gem gems":""].join(" "));
+for(const x of ALL)x._q=norm([x.a,x.t,x.v,x.l,CN[x.c],ZN[x.z],SZ[x.s]].join(" "));
 
-const DEF={q:"",c:"all",z:"all",s:"all",m:"all",lead:true,tix:false,gem:false};
+const DEF={q:"",c:"all",z:"all",s:"all",m:"all",lead:true,tix:false};
 let fl={...DEF};
 try{const s=JSON.parse(localStorage.getItem("kt-wien2")||"null");if(s)fl=Object.assign(fl,s,{q:""})}catch(e){}
 
@@ -43,7 +40,6 @@ const okN=ALL.filter(x=>pd(x.d)>=lim).length;
 const acts=new Set(ALL.map(x=>x.a.split(" & ")[0]));
 document.getElementById("figs").innerHTML=[
  [ALL.length,"Konzerte angekündigt"],
- [ALL.filter(x=>x._gem).length,"Hidden Gems"],
  [acts.size,"Acts"],
  [okN,"mit mind. 4 Wochen Vorlauf"],
  [ALL[0]?days(ALL[0].d):"–","Tage bis zum nächsten"]
@@ -64,7 +60,6 @@ mon.addEventListener("change",()=>{fl.m=mon.value;render()});
 q.addEventListener("input",()=>{fl.q=q.value;render()});
 $("f-lead").addEventListener("click",()=>{fl.lead=!fl.lead;render()});
 $("f-tix").addEventListener("click",()=>{fl.tix=!fl.tix;render()});
-$("f-gem").addEventListener("click",()=>{fl.gem=!fl.gem;render()});
 $("reset").addEventListener("click",()=>{fl={...DEF};q.value="";render()});
 
 const hl=(s,w)=>{let o=esc(s);if(!w.length)return o;
@@ -73,10 +68,10 @@ const hl=(s,w)=>{let o=esc(s);if(!w.length)return o;
 
 const card=(x,w)=>{
   const D=pd(x.d),dd=days(x.d),late=D<lim,[sl,sc]=ST[x.st]||ST.chk;
-  return `<article class="tk${late?" late":""}${x._gem?" gem":""}">
+  return `<article class="tk${late?" late":""}">
    <div class="d"><b>${D.getDate()}</b><span>${WD[D.getDay()]}, ${MO[D.getMonth()]}<br>${D.getFullYear()}</span></div>
    <div class="m"><h3>${hl(x.a,w)}</h3>${x.l?`<span class="like">Für Fans von ${esc(x.l)}</span>`:""}<p>${esc(x.t)}</p><p><strong>${hl(x.v,w)}</strong>${x.h?" · "+x.h+" Uhr":""}${x.p?" · "+esc(x.p):""}</p>
-    ${x._gem?`<span class="tag t-gem"><svg viewBox="0 0 12 10" aria-hidden="true"><path d="M3 0h6l3 3.2L6 10 0 3.2z" fill="currentColor"/></svg>Hidden Gem</span>`:""}<span class="tag ${sc}">${sl}</span>${CN[x.c]?`<span class="tag t-c">${CN[x.c]}</span>`:""}<span class="tag t-size">${SZ[x.s]||""}</span>${ZN[x.z]?`<span class="tag t-zone">${ZN[x.z]}</span>`:""}${late?'<span class="tag t-size">unter 4 Wochen</span>':""}</div>
+    <span class="tag ${sc}">${sl}</span>${CN[x.c]?`<span class="tag t-c">${CN[x.c]}</span>`:""}<span class="tag t-size">${SZ[x.s]||""}</span>${ZN[x.z]?`<span class="tag t-zone">${ZN[x.z]}</span>`:""}${late?'<span class="tag t-size">unter 4 Wochen</span>':""}</div>
    <div class="r"><div class="cd">${dd}<small>Tage</small></div><div>${spot(x.a)}</div><a href="${esc(x.u)}">Quelle</a></div>
   </article>`};
 
@@ -85,18 +80,18 @@ let shown=[];
 function render(){
  const w=norm(fl.q).split(/\s+/).filter(Boolean);
  document.querySelectorAll(".chips[data-k]").forEach(el=>el.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===fl[el.dataset.k])));
- $("f-lead").setAttribute("aria-pressed",fl.lead);$("f-tix").setAttribute("aria-pressed",fl.tix);$("f-gem").setAttribute("aria-pressed",fl.gem);
+ $("f-lead").setAttribute("aria-pressed",fl.lead);$("f-tix").setAttribute("aria-pressed",fl.tix);
  mon.value=fl.m;
- const r=ALL.filter(x=>(!fl.lead||pd(x.d)>=lim)&&(!fl.tix||x.st==="ok")&&(!fl.gem||x._gem)&&(fl.c==="all"||x.c===fl.c)&&(fl.z==="all"||x.z===fl.z)&&(fl.s==="all"||x.s===fl.s)&&(fl.m==="all"||x.d.startsWith(fl.m))&&w.every(t=>x._q.includes(t)));
+ const r=ALL.filter(x=>(!fl.lead||pd(x.d)>=lim)&&(!fl.tix||x.st==="ok")&&(fl.c==="all"||x.c===fl.c)&&(fl.z==="all"||x.z===fl.z)&&(fl.s==="all"||x.s===fl.s)&&(fl.m==="all"||x.d.startsWith(fl.m))&&w.every(t=>x._q.includes(t)));
  const nn=w.length?N.filter(x=>w.every(t=>norm(x.a+" "+x.n).includes(t))):[];
  let h=r.map(x=>card(x,w)).join("");
  h+=nn.map(x=>`<div class="note"><h3>${esc(x.a)}</h3><p><strong>Noch kein Wien-Termin.</strong> ${esc(x.n)}</p>${spot(x.a)}</div>`).join("");
  if(!h){const hidden=w.length?ALL.filter(x=>w.every(t=>x._q.includes(t))).length:0;
   h=`<div class="empty">Nichts gefunden.${hidden?` ${hidden} passende${hidden>1?"":"s"} Konzert${hidden>1?"e":""} ist durch die Filter ausgeblendet.`:""}</div>`}
  list.innerHTML=h;
- $("rcount").textContent=(r.length===1?"1 Konzert":r.length+" Konzerte")+(fl.gem?" · nur Hidden Gems":"");
+ $("rcount").textContent=r.length===1?"1 Konzert":r.length+" Konzerte";
  const a=nActive();$("fcount").textContent=a?a:"";
- $("reset").hidden=!(a||w.length||!fl.lead||fl.gem);
+ $("reset").hidden=!(a||w.length||!fl.lead);
  shown=r;draw();
  try{localStorage.setItem("kt-wien2",JSON.stringify({...fl,q:""}))}catch(e){}
 }

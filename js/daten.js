@@ -9,7 +9,6 @@
 // N      Acts ohne Wien-Termin (erscheinen nur bei passender Suche): a Act, n Notiz
 // E      Weitere Acts: wie G, dazu l „Für Fans von …“ (optional)
 // G und E werden in der App zu einer gemeinsamen Liste zusammengeführt.
-// Hidden Gems: alle E-Einträge mit s:"k" (kleines Lokal). hg:1 macht einen Eintrag zum Gem, hg:0 nimmt ihn heraus.
 
 const STAND="20. Dezember 2026";
 
