@@ -11,7 +11,7 @@
 // G und E werden in der App zu einer gemeinsamen Liste zusammengeführt.
 // Hidden Gems: alle E-Einträge mit s:"k" (kleines Lokal). hg:1 macht einen Eintrag zum Gem, hg:0 nimmt ihn heraus.
 
-const STAND="19. Dezember 2026";
+const STAND="20. Dezember 2026";
 
 const G=[
  {a:"Voodoo Jürgens",c:"wien",t:"„40 Jahre Gruft“ mit Hader, Strauss & Molden, Loos, Mabo",d:"2027-01-13",h:"19:30",v:"Globe Wien, Marx Halle",z:"other",s:"m",st:"hot",p:"ab € 24,90",u:"https://www.oeticket.com/artist/voodoo-juergens/"},
@@ -57,5 +57,9 @@ E.push(
  {a:"Killerpilze",t:"„25 Jahre Killerpilze Live“, Pop-Punk aus Bayern",l:"Die Ärzte",c:"rock",d:"2027-01-30",h:"20:00",v:"Szene Wien",z:"club",s:"k",st:"chk",p:"",u:"https://www.regioactive.de/konzert/killerpilze-25-jahre-live-wien-szene-2027-01-30-Zx0Q5b7zlr"},
  {a:"Haus F",t:"„Spinner Tour 27“, erste Headline-Tour der Berliner Pop-Rock-Band",l:"Grossstadtgeflüster",c:"pop",d:"2027-03-13",h:"19:45",v:"B72",z:"guertel",s:"k",st:"ok",p:"€ 33,50",u:"https://www.regioactive.de/konzert/haus-f-spinner-tour-27-wien-b-72-2027-03-13-M09fWf5ZJ6"},
  {a:"Die Liga der gewöhnlichen Gentlemen",t:"Ex-Superpunk, Mod-Soul & Punk mit Witz; neues Album „Memoiren einer menschlichen Kanonenkugel“",l:"Die Ärzte",c:"rock",d:"2027-05-21",h:"20:00",v:"B72",z:"guertel",s:"k",st:"ok",p:"ab € 29",u:"https://www.mvp.de/oesterreich/veranstaltungen/die-liga-der-gewoehnlichen-gentlemen-b72-wien/"},
- {a:"Bruchbude",t:"„Bis keiner mehr kann“ Tour 2027, deutscher Indie-Punk",l:"Beatsteaks",c:"rock",d:"2027-10-28",h:"20:00",v:"B72",z:"guertel",s:"k",st:"chk",p:"",u:"https://oazis.app/en/event/bruchbude-bis-keiner-mehr-kann-tour-2027-wien"}
+ {a:"Bruchbude",t:"„Bis keiner mehr kann“ Tour 2027, deutscher Indie-Punk; FM4 Indiekiste",l:"Beatsteaks",c:"rock",d:"2027-10-28",h:"20:00",v:"B72",z:"guertel",s:"k",st:"ok",p:"",u:"https://www.barracudamusic.at/fm4-indiekiste/"},
+ {a:"FM4 Geburtstagsfest",t:"Mit Anda Morts, Oskar Haag, Resi Reiner, Laurenz Nikolaus, Efeu, Luisa Schweig, Fuffifufzich & Secret Headliner",l:"Cordoba78",c:"wien",d:"2027-01-23",h:"20:00",v:"Ottakringer Brauerei",z:"other",s:"m",st:"ok",p:"€ 49–55",u:"https://www.volume.at/events/fm4-geburtstagsfest-2027-2027-01-23/"},
+ {a:"Tränen",t:"„Die Erde ist mein Traum“ Tour 2027, Indie-Pop mit Punk-Kante; FM4 Indiekiste",l:"Paula Carolina",c:"pop",d:"2027-03-20",h:"20:00",v:"Szene Wien",z:"club",s:"k",st:"chk",p:"",u:"https://www.barracudamusic.at/fm4-indiekiste/"},
+ {a:"Gisbert zu Knyphausen",t:"Deutscher Liedermacher-Indie; FM4 Indiekiste",l:"Der Nino aus Wien",c:"pop",d:"2027-05-09",h:"",v:"WUK",z:"club",s:"m",st:"ok",p:"",u:"https://www.barracudamusic.at/fm4-indiekiste/"},
+ {a:"ENDE",t:"„Utopia Tour“, Wien/Linzer Duo zwischen Post-Punk und Neuer Neuer Deutscher Welle; neu in den FM4 Charts",l:"Cordoba78",c:"rock",d:"2027-05-14",h:"20:00",v:"B72",z:"guertel",s:"k",st:"chk",p:"",u:"https://oazis.app/en/venue/b72-wien-bz5"}
 );
