@@ -63,5 +63,6 @@ E.push(
  {a:"Tränen",t:"„Die Erde ist mein Traum“ Tour 2027, Indie-Pop mit Punk-Kante; FM4 Indiekiste",l:"Paula Carolina",c:"pop",d:"2027-03-20",h:"20:00",v:"Szene Wien",z:"club",s:"k",st:"chk",p:"",u:"https://www.barracudamusic.at/fm4-indiekiste/"},
  {a:"Gisbert zu Knyphausen",t:"Deutscher Liedermacher-Indie; FM4 Indiekiste",l:"Der Nino aus Wien",c:"pop",d:"2027-05-09",h:"",v:"WUK",z:"club",s:"m",st:"ok",p:"",u:"https://www.barracudamusic.at/fm4-indiekiste/"},
  {a:"Anda Morts",t:"Austro-Punk-Pop, in den FM4-Charts mit „Die selben Wege“; am selben Abend wie SALÒ",l:"Cordoba78",c:"wien",d:"2027-09-11",h:"",v:"Arena Wien",z:"arena",s:"m",st:"ok",p:"",u:"https://www.songkick.com/de/concerts/43300299-anda-morts-at-arena-wien"},
+ {a:"Waves Vienna 2027",t:"Clubfestival rund um den Gürtel mit vielen FM4-Soundpark-Acts; Line-up noch nicht bekannt",l:"Uche Yara",c:"pop",d:"2027-10-07",h:"",v:"Clubs am Gürtel, 1090 Wien",z:"guertel",s:"k",st:"chk",p:"ab € 26",u:"https://www.festivalsunited.com/festivals/waves-vienna-festival"},
  {a:"ENDE",t:"„Utopia Tour“, Wien/Linzer Duo zwischen Post-Punk und Neuer Neuer Deutscher Welle; neu in den FM4 Charts",l:"Cordoba78",c:"rock",d:"2027-05-14",h:"20:00",v:"B72",z:"guertel",s:"k",st:"chk",p:"",u:"https://oazis.app/en/venue/b72-wien-bz5"}
 );
