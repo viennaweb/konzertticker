@@ -29,7 +29,9 @@ const N=[
  {a:"Grossstadtgeflüster",n:"Wien war am 16.7.2026 in der Arena. Die restliche Tour wurde aus gesundheitlichen Gründen auf Herbst 2027 verschoben, ohne Wien-Termin."},
  {a:"Beatsteaks",n:"Derzeit keine neuen Termine angekündigt. Letzter Österreich-Auftritt: Kasematten Graz, 17.6.2026."},
  {a:"Cordoba78",n:"Zuletzt im WUK am 25.11.2026. Nächster Termin: Muffat Winterfest München, 5.1.2027."},
- {a:"Uche Yara",n:"Zuletzt in der Arena Wien (Kleine Halle) am 5.11.2026. 2027 bisher nur Elevate Festival Graz (4.3.2027)."}
+ {a:"Uche Yara",n:"Zuletzt in der Arena Wien (Kleine Halle) am 5.11.2026. 2027 bisher nur Elevate Festival Graz (4.3.2027)."},
+ {a:"Hidden Gemz",n:"Wiener Hip-Hop-Band (Hip-Hop, Soul, R&B, Alternative Rock), in den FM4-Charts mit „STARDOM“. Zuletzt im WUK am 18.12.2026. 2027 noch kein Wien-Termin."},
+ {a:"Bibiza",n:"Wiener Pop-Rapper, in den FM4-Charts mit „So kühl“. Tour 2027 ohne Wien, in Österreich nur Innsbruck (9.4.) und Graz (28.5.2027)."}
 ];
 const E=[
  {a:"PIPPA & Friends",t:"Album-Release mit Gästen RAHEL, Resi Reiner, Magdalena Wawra; Support Sanna Frankie",l:"Der Nino aus Wien",c:"wien",d:"2027-02-11",h:"20:30",v:"Porgy & Bess",z:"club",s:"k",st:"chk",p:"",u:"https://de.ra.co/events/2596720"},
@@ -60,5 +62,6 @@ E.push(
  {a:"FM4 Geburtstagsfest",t:"Mit Anda Morts, Oskar Haag, Resi Reiner, Laurenz Nikolaus, Efeu, Luisa Schweig, Fuffifufzich & Secret Headliner",l:"Cordoba78",c:"wien",d:"2027-01-23",h:"20:00",v:"Ottakringer Brauerei",z:"other",s:"m",st:"ok",p:"€ 49–55",u:"https://www.volume.at/events/fm4-geburtstagsfest-2027-2027-01-23/"},
  {a:"Tränen",t:"„Die Erde ist mein Traum“ Tour 2027, Indie-Pop mit Punk-Kante; FM4 Indiekiste",l:"Paula Carolina",c:"pop",d:"2027-03-20",h:"20:00",v:"Szene Wien",z:"club",s:"k",st:"chk",p:"",u:"https://www.barracudamusic.at/fm4-indiekiste/"},
  {a:"Gisbert zu Knyphausen",t:"Deutscher Liedermacher-Indie; FM4 Indiekiste",l:"Der Nino aus Wien",c:"pop",d:"2027-05-09",h:"",v:"WUK",z:"club",s:"m",st:"ok",p:"",u:"https://www.barracudamusic.at/fm4-indiekiste/"},
+ {a:"Anda Morts",t:"Austro-Punk-Pop, in den FM4-Charts mit „Die selben Wege“; am selben Abend wie SALÒ",l:"Cordoba78",c:"wien",d:"2027-09-11",h:"",v:"Arena Wien",z:"arena",s:"m",st:"ok",p:"",u:"https://www.songkick.com/de/concerts/43300299-anda-morts-at-arena-wien"},
  {a:"ENDE",t:"„Utopia Tour“, Wien/Linzer Duo zwischen Post-Punk und Neuer Neuer Deutscher Welle; neu in den FM4 Charts",l:"Cordoba78",c:"rock",d:"2027-05-14",h:"20:00",v:"B72",z:"guertel",s:"k",st:"chk",p:"",u:"https://oazis.app/en/venue/b72-wien-bz5"}
 );
