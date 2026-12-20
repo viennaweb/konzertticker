@@ -11,12 +11,12 @@ const spot=name=>{const k=name.split(" & ")[0].trim(),sg=SONG[k],q=encodeURIComp
 // Filterkategorien: [Wert, Beschriftung]
 const CAT={
  c:[["all","Alle"],["pop","Indie- & Elektropop"],["rock","Punk & Rock"],["wien","Austro-Indie & Wienerlied"]],
- z:[["all","Alle"],["guertel","Gürtelbögen"],["arena","Arena"],["club","Clubs"],["other","Säle & Hallen"]],
+ z:[["all","Alle"],["guertel","Gürtelbögen"],["arena","Arena"],["club","Clubs"],["other","Säle & Hallen"],["fest","Festivals"]],
  s:[["all","Alle"],["k","Klein"],["m","Mittel"],["g","Große Halle"]]
 };
 const CN={pop:"Indie- & Elektropop",rock:"Punk & Rock",wien:"Austro-Indie & Wienerlied"};
 const COL={pop:"#ffffff",rock:"#f2b705",wien:"#ffb3bd"};
-const ZN={guertel:"Gürtelbogen",arena:"Arena",club:"Club",other:""};
+const ZN={guertel:"Gürtelbogen",arena:"Arena",club:"Club",other:"",fest:"Festival"};
 const SZ={k:"Kleines Lokal",m:"Mittleres Lokal",g:"Große Halle","?":"Lokal offen"};
 const ST={ok:["Tickets erhältlich","t-ok"],chk:["Vorverkauf prüfen","t-size"],hot:["Hohe Nachfrage","t-hot"],out:["Großteils ausverkauft","t-out"],q:["Unbestätigt","t-q"]};
 const WD=["So","Mo","Di","Mi","Do","Fr","Sa"],MO=["Jän","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];

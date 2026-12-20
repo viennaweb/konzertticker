@@ -4,7 +4,7 @@
 //
 // STAND  Datum der letzten Prüfung (Text für die Kopfzeile)
 // G      Termine (bekannte Acts): a Act, c Stilgruppe (pop|rock|wien), t Titel, d Datum JJJJ-MM-TT, h Uhrzeit, v Lokal,
-//        z Zone (guertel|arena|club|other), s Größe (k|m|g|?), st Status (ok|chk|hot|out|q),
+//        z Zone (guertel|arena|club|other|fest), s Größe (k|m|g|?), st Status (ok|chk|hot|out|q),
 //        p Preis, u Quelle, g Gruppen-Kennung für mehrere Abende (optional)
 // N      Acts ohne Wien-Termin (erscheinen nur bei passender Suche): a Act, n Notiz
 // E      Weitere Acts: wie G, dazu l „Für Fans von …“ (optional)
@@ -63,6 +63,13 @@ E.push(
  {a:"Tränen",t:"„Die Erde ist mein Traum“ Tour 2027, Indie-Pop mit Punk-Kante; FM4 Indiekiste",l:"Paula Carolina",c:"pop",d:"2027-03-20",h:"20:00",v:"Szene Wien",z:"club",s:"k",st:"chk",p:"",u:"https://www.barracudamusic.at/fm4-indiekiste/"},
  {a:"Gisbert zu Knyphausen",t:"Deutscher Liedermacher-Indie; FM4 Indiekiste",l:"Der Nino aus Wien",c:"pop",d:"2027-05-09",h:"",v:"WUK",z:"club",s:"m",st:"ok",p:"",u:"https://www.barracudamusic.at/fm4-indiekiste/"},
  {a:"Anda Morts",t:"Austro-Punk-Pop, in den FM4-Charts mit „Die selben Wege“; am selben Abend wie SALÒ",l:"Cordoba78",c:"wien",d:"2027-09-11",h:"",v:"Arena Wien",z:"arena",s:"m",st:"ok",p:"",u:"https://www.songkick.com/de/concerts/43300299-anda-morts-at-arena-wien"},
- {a:"Waves Vienna 2027",t:"Clubfestival rund um den Gürtel mit vielen FM4-Soundpark-Acts; Line-up noch nicht bekannt",l:"Uche Yara",c:"pop",d:"2027-10-07",h:"",v:"Clubs am Gürtel, 1090 Wien",z:"guertel",s:"k",st:"chk",p:"ab € 26",u:"https://www.festivalsunited.com/festivals/waves-vienna-festival"},
+ {a:"Waves Vienna 2027",t:"Clubfestival rund um den Gürtel mit vielen FM4-Soundpark-Acts; Line-up noch nicht bekannt",l:"Uche Yara",c:"pop",d:"2027-10-07",h:"",v:"Clubs am Gürtel, 1090 Wien",z:"fest",s:"k",st:"chk",p:"ab € 26",u:"https://www.festivalsunited.com/festivals/waves-vienna-festival"},
+ {a:"Elevate Festival Graz",t:"Musik- und Diskursfestival; Uche Yara spielt am 4.3.",l:"Uche Yara",c:"pop",d:"2027-03-04",h:"",v:"Graz, diverse Locations",z:"fest",s:"m",st:"chk",p:"",u:"https://elevate.at/en/music/artists/uche_yara/"},
+ {a:"Nova Rock 2027",t:"9.–12.6.; Die Ärzte, Die Toten Hosen, Billy Talent, Dropkick Murphys, Smashing Pumpkins, Seiler und Speer u. v. m.",l:"Die Ärzte",c:"rock",d:"2027-06-09",h:"",v:"Pannonia Fields, Nickelsdorf (Bgld.)",z:"fest",s:"g",st:"ok",p:"",u:"https://www.festivalhopper.de/festival/nova-rock-2027"},
+ {a:"Donauinselfest 2027",t:"25.–27.6., Gratis-Festival; Line-up noch offen",l:"Bilderbuch",c:"pop",d:"2027-06-25",h:"",v:"Donauinsel, Wien",z:"fest",s:"g",st:"chk",p:"gratis",u:"https://www.news.at/news/donauinselfest-2027-trotz-hitzedebatte-wieder-ende-juni"},
+ {a:"Poolbar Festival 2027",t:"7.7.–15.8., Indie & Pop im Alten Hallenbad; Line-up noch offen",l:"Paula Carolina",c:"pop",d:"2027-07-07",h:"",v:"Feldkirch (Vbg.)",z:"fest",s:"m",st:"chk",p:"",u:"https://www.festivalhopper.de/festival/poolbar-festival-2027"},
+ {a:"Forestglade 2027",t:"Sportfreunde Stiller, The Pogues, Samy Deluxe, Clawfinger, Everlast",l:"Beatsteaks",c:"rock",d:"2027-07-09",h:"",v:"Schlosspark Esterházy, Eisenstadt",z:"fest",s:"g",st:"ok",p:"",u:"https://www.barracudamusic.at/festivals/"},
+ {a:"Szene Openair 2027",t:"5.–7.8., Paula Carolina ist dabei",l:"Paula Carolina",c:"pop",d:"2027-08-05",h:"",v:"Alter Rhein, Lustenau (Vbg.)",z:"fest",s:"g",st:"chk",p:"",u:"https://www.festivalhopper.de/festival/szene-open-air-2027"},
+ {a:"FM4 Frequency 2027",t:"19.–21.8.; Black Eyed Peas, Pitbull, Tokio Hotel, Artemas, Bôa u. v. m.",l:"Bilderbuch",c:"pop",d:"2027-08-19",h:"",v:"Green Park, St. Pölten",z:"fest",s:"g",st:"ok",p:"",u:"https://www.austria.com/artikel/black-eyed-peas-spielen-2027-beim-frequency-in-st-poelten/10044749"},
  {a:"ENDE",t:"„Utopia Tour“, Wien/Linzer Duo zwischen Post-Punk und Neuer Neuer Deutscher Welle; neu in den FM4 Charts",l:"Cordoba78",c:"rock",d:"2027-05-14",h:"20:00",v:"B72",z:"guertel",s:"k",st:"chk",p:"",u:"https://oazis.app/en/venue/b72-wien-bz5"}
 );
