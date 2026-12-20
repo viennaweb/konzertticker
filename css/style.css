@@ -102,3 +102,13 @@ a{color:inherit}
 .later summary::after{content:"+";font:400 32px/1 Anton,Impact,sans-serif;color:var(--red)}
 .later[open] summary::after{content:"–"}
 mark{background:var(--acc);color:#161213;border-radius:2px}
+
+/* Hidden Gems */
+.t-gem{display:inline-flex;align-items:center;gap:5px;background:#161213;color:var(--acc)}
+.t-gem svg{width:12px;height:10px}
+.tk.gem{border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
+.gemchip{border-radius:16px;padding-block:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-self:start;border-color:var(--acc);min-height:48px;text-align:left}
+.gemchip svg{width:16px;height:14px;color:var(--acc);flex:none}
+.gemchip small{font-size:13px;color:var(--mut);font-weight:400}
+.gemchip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#161213}
+.gemchip[aria-pressed=true] svg,.gemchip[aria-pressed=true] small{color:#161213}

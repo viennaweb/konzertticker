@@ -1,6 +1,6 @@
 // Konzertticker Service Worker: App-Dateien beim Installieren cachen, danach auch offline nutzbar.
 // Nach einer Änderung an Gestaltung oder Logik VERSION erhöhen, damit alte Caches verschwinden.
-const VERSION = 'konzertticker-v2';
+const VERSION = 'konzertticker-v3';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './css/style.css', './css/fonts.css', './js/app.js', './js/daten.js',
