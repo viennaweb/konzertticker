@@ -31,9 +31,11 @@ const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u03
 const ALL=[...G,...E].filter(x=>days(x.d)>=0).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.a<b.a?-1:1);
 for(const x of ALL)x._q=norm([x.a,x.t,x.v,x.l,CN[x.c],ZN[x.z],SZ[x.s]].join(" "));
 
-const DEF={q:"",c:"all",z:"all",s:"all",m:"all",lead:true,tix:false};
+// c, z, s, m: Listen der gewählten Werte (leer = Alle); mehrere gleichzeitig möglich
+const DEF={q:"",c:[],z:[],s:[],m:[],lead:true,tix:false};
+const FK=["c","z","s","m"];
 let fl={...DEF};
-try{const s=JSON.parse(localStorage.getItem("kt-wien2")||"null");if(s)fl=Object.assign(fl,s,{q:""})}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("kt-wien2")||"null");if(s){fl=Object.assign(fl,s,{q:""});for(const k of FK){const v=fl[k];fl[k]=Array.isArray(v)?v:(v&&v!=="all"?[v]:[])}}}catch(e){}
 
 // Kennzahlen
 const okN=ALL.filter(x=>pd(x.d)>=lim).length;
@@ -47,20 +49,19 @@ document.getElementById("figs").innerHTML=[
 
 // Bedienelemente
 const $=id=>document.getElementById(id);
-const q=$("q"),mon=$("mon"),list=$("list");
+const q=$("q"),list=$("list");
+const months=[...new Set(ALL.map(x=>x.d.slice(0,7)))].sort();
+CAT.m=[["all","Alle"],...months.map(m=>{const[y,mm]=m.split("-");return [m,MO[mm-1]+" "+y.slice(2)]})];
+fl.m=fl.m.filter(m=>months.includes(m));
 document.querySelectorAll(".chips[data-k]").forEach(el=>{
  const k=el.dataset.k;
  el.innerHTML=CAT[k].map(([v,l])=>`<button class="chip" data-v="${v}">${l}</button>`).join("");
- el.addEventListener("click",ev=>{const b=ev.target.closest("[data-v]");if(b){fl[k]=b.dataset.v;render()}});
+ el.addEventListener("click",ev=>{const b=ev.target.closest("[data-v]");if(b){const v=b.dataset.v;fl[k]=v==="all"?[]:fl[k].includes(v)?fl[k].filter(x=>x!==v):[...fl[k],v];render()}});
 });
-const months=[...new Set(ALL.map(x=>x.d.slice(0,7)))];
-mon.innerHTML=`<option value="all">Alle Monate</option>`+months.map(m=>{const[y,mm]=m.split("-");return `<option value="${m}">${MOL[mm-1]} ${y}</option>`}).join("");
-if(fl.m!=="all"&&!months.includes(fl.m))fl.m="all";
-mon.addEventListener("change",()=>{fl.m=mon.value;render()});
 q.addEventListener("input",()=>{fl.q=q.value;render()});
 $("f-lead").addEventListener("click",()=>{fl.lead=!fl.lead;render()});
 $("f-tix").addEventListener("click",()=>{fl.tix=!fl.tix;render()});
-$("reset").addEventListener("click",()=>{fl={...DEF};q.value="";render()});
+$("reset").addEventListener("click",()=>{fl={...DEF,c:[],z:[],s:[],m:[]};q.value="";render()});
 
 const hl=(s,w)=>{let o=esc(s);if(!w.length)return o;
  for(const t of w){const i=norm(s).indexOf(t);if(i>=0&&norm(s).length===s.length){o=esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+t.length))+"</mark>"+esc(s.slice(i+t.length));break}}
@@ -75,14 +76,13 @@ const card=(x,w)=>{
    <div class="r"><div class="cd">${dd}<small>Tage</small></div><div>${spot(x.a)}</div><a href="${esc(x.u)}">Quelle</a></div>
   </article>`};
 
-const nActive=()=>["c","z","s","m"].filter(k=>fl[k]!=="all").length+(fl.tix?1:0);
+const nActive=()=>FK.reduce((n,k)=>n+fl[k].length,0)+(fl.tix?1:0);
 let shown=[];
 function render(){
  const w=norm(fl.q).split(/\s+/).filter(Boolean);
- document.querySelectorAll(".chips[data-k]").forEach(el=>el.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===fl[el.dataset.k])));
+ document.querySelectorAll(".chips[data-k]").forEach(el=>el.querySelectorAll("[data-v]").forEach(b=>{const a=fl[el.dataset.k];b.setAttribute("aria-pressed",b.dataset.v==="all"?!a.length:a.includes(b.dataset.v))}));
  $("f-lead").setAttribute("aria-pressed",fl.lead);$("f-tix").setAttribute("aria-pressed",fl.tix);
- mon.value=fl.m;
- const r=ALL.filter(x=>(!fl.lead||pd(x.d)>=lim)&&(!fl.tix||x.st==="ok")&&(fl.c==="all"||x.c===fl.c)&&(fl.z==="all"||x.z===fl.z)&&(fl.s==="all"||x.s===fl.s)&&(fl.m==="all"||x.d.startsWith(fl.m))&&w.every(t=>x._q.includes(t)));
+ const r=ALL.filter(x=>(!fl.lead||pd(x.d)>=lim)&&(!fl.tix||x.st==="ok")&&(!fl.c.length||fl.c.includes(x.c))&&(!fl.z.length||fl.z.includes(x.z))&&(!fl.s.length||fl.s.includes(x.s))&&(!fl.m.length||fl.m.includes(x.d.slice(0,7)))&&w.every(t=>x._q.includes(t)));
  const nn=w.length?N.filter(x=>w.every(t=>norm(x.a+" "+x.n).includes(t))):[];
  let h=r.map(x=>card(x,w)).join("");
  h+=nn.map(x=>`<div class="note"><h3>${esc(x.a)}</h3><p><strong>Noch kein Wien-Termin.</strong> ${esc(x.n)}</p>${spot(x.a)}</div>`).join("");

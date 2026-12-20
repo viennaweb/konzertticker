@@ -102,3 +102,4 @@ a{color:inherit}
 .later summary::after{content:"+";font:400 32px/1 Anton,Impact,sans-serif;color:var(--red)}
 .later[open] summary::after{content:"–"}
 mark{background:var(--acc);color:#161213;border-radius:2px}
+.fhint{font-weight:400;font-size:13px;color:var(--mut)}
